@@ -310,3 +310,17 @@ html:not([data-cur="NZD"]) .show-nzd, html[data-cur="NZD"] .show-aud { display: 
 .table-shell.more-right::after { opacity: 1; }
 @media (max-width: 640px) { .table-hint { display: none; } }
 @media print { .table-tools, .top-scroll { display: none !important; } .table-shell::after { display: none; } }
+
+/* About Thorens */
+.about { max-width: var(--maxw); margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--gap) clamp(24px, 3vw, 40px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.about h2 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); line-height: 1.02; margin-bottom: 22px; }
+.about h2 em { color: var(--red-ink); }
+.about__text p:not(.eyebrow) { color: var(--muted); line-height: 1.75; max-width: 62ch; }
+.about__text p:not(.eyebrow) + p { margin-top: 14px; }
+.about__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.about__facts li { background: var(--surface, #fff); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 10px; }
+.about__yr { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1; color: var(--red-ink); }
+.about__lbl { font-size: var(--text-sm, .9rem); line-height: 1.5; color: var(--ink, #121315); }
+@media (max-width: 900px) { .about { grid-template-columns: 1fr; } }
+@media (max-width: 340px) { .about__facts { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .about__facts { gap: 12px; } .about__facts li { padding: 16px 14px; } .about__yr { font-size: 1.8rem; } .about__lbl { font-size: .82rem; } }
