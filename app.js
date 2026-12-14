@@ -141,11 +141,15 @@
   chips.innerHTML = ranges
     .map((r) => `<button type="button" class="chip" data-range="${esc(r)}" aria-pressed="${r === "All"}">${esc(r)}</button>`)
     .join("");
+  const CMP_IMG = { "New Reference": "img/new-reference.jpg", "TD 102 A": "img/td102a.jpg", "TD 201": "img/td201.jpg", "TD 204": "img/td204.jpg", "TD 402 DD": "img/td402.jpg", "TD 403 DD": "img/td403.jpg", "TD 404 DD": "img/td404.jpg", "TD 124 DD": "img/td124.jpg", "TD 124 DD Exclusive": "img/td124ex.jpg", "TD 1500": "img/td1500.jpg", "TD 1600": "img/td1600.jpg", "TD 1601": "img/td1601.jpg" };
   const table = document.getElementById("compareTable");
   function renderTable() {
     const cols = D.compare.filter((c) => active === "All" || c.range === active);
     const head = `<thead><tr><th scope="col" class="stub">Model</th>${cols
-      .map((c) => `<th scope="col"><a href="#p-${slug(c.model === "TD 1600" ? "TD 1600 with TP 160" : c.model === "TD 1601" ? "TD 1601 with TP 160" : c.model)}">${esc(c.model)}</a></th>`)
+      .map((c) => {
+        const img = CMP_IMG[c.model];
+        return `<th scope="col"><a href="#p-${slug(c.model === "TD 1600" ? "TD 1600 with TP 160" : c.model === "TD 1601" ? "TD 1601 with TP 160" : c.model)}">${img ? `<span class="cmp-img"><img src="${img}" alt="" width="550" height="366" loading="eager"></span>` : ""}<span class="cmp-name">${esc(c.model)}</span></a></th>`;
+      })
       .join("")}</tr></thead>`;
     const body = D.compareRows
       .filter(([, k]) => k !== "range" || active === "All")
