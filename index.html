@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thorens Range Guide | Australia</title>
+<title>Thorens Range Guide | Advance Audio</title>
 <meta name="description" content="The Thorens range in Australia: turntables, tonearms, cartridges, phono preamplifiers and accessories, with RRP in AUD.">
 <link rel="icon" href="img/aa-mark.svg">
 <link rel="preload" href="fonts/is.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,7 +16,8 @@
 <header class="topbar">
   <div class="topbar__inner">
     <a href="#top" class="brand" aria-label="Advance Audio, Thorens range guide home">
-      <img src="img/aa-logo-rev.svg" alt="Advance Audio" width="128" height="26">
+      <img class="show-aud" src="img/aa-logo-rev.svg" alt="Advance Audio" width="128" height="26">
+      <img class="show-nzd logo-ao" src="img/advanceone-reversed.png" alt="Advance One" width="150" height="25">
       <span class="brand__sep" aria-hidden="true"></span>
       <span class="brand__sub">Thorens <em>Range Guide</em></span>
     </a>
@@ -28,10 +29,14 @@
       <a href="#phono">Phono</a>
       <a href="#accessories">Accessories</a>
     </nav>
+    <div class="seg" role="group" aria-label="Pricing currency">
+      <button type="button" data-cur="AUD" class="on" aria-pressed="true">AUD</button>
+      <button type="button" data-cur="NZD" aria-pressed="false">NZD</button>
+    </div>
     <label class="search">
       <span class="sr-only">Search the range</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" type="search" placeholder="Search model or SKU" autocomplete="off">
+      <input id="search" type="search" placeholder="Model or SKU" autocomplete="off">
     </label>
   </div>
   <div id="searchResults" class="search-results" hidden></div>
@@ -40,14 +45,14 @@
 <main id="main">
   <div class="hero-wrap"><section class="hero" id="top">
     <div class="hero__text">
-      <p class="eyebrow">Advance Audio Australia · Range Guide 2027</p>
+      <p class="eyebrow"><span class="show-aud">Advance Audio Australia</span><span class="show-nzd">Advance One New Zealand</span> · Range Guide 2027</p>
       <h1>The Thorens <em>range</em></h1>
-      <p class="lede">From a first plug-and-play turntable to the New Reference, every Thorens currently available in Australia, with what makes each range different and its recommended retail price.</p>
+      <p class="lede">From a first plug-and-play turntable to the New Reference, every Thorens currently available in <span data-mk="label">Australia</span>, with what makes each range different and its recommended retail price.</p>
       <div class="hero__links">
         <a class="btn btn--solid" href="#turntables">Explore turntables</a>
         <a class="btn" href="#compare">Compare models</a>
       </div>
-      <p class="hero__note">All prices are recommended retail in Australian dollars, including GST.</p>
+      <p class="hero__note"><span data-mk="note">All prices are recommended retail in Australian dollars, including GST.</span> <span class="curnote" id="curNote"></span></p>
     </div>
     <figure class="hero__img">
       <img src="img/hero.jpg" alt="Thorens TD 124 DD Exclusive in walnut high gloss with copper platter" width="1800" height="1199">
@@ -117,9 +122,10 @@
 
 <footer class="footer">
   <div class="footer__inner">
-    <img src="img/aa-logo-rev.svg" alt="Advance Audio" width="150" height="31">
-    <p>Thorens is distributed in Australia by Advance Audio Australia. Range guide prepared by Advance Audio for our dealer network and their customers.</p>
-    <p class="fine">Recommended retail prices in AUD including GST, 2027. Prices and specifications may change without notice. E&amp;OE. Product images courtesy of Thorens GmbH.</p>
+    <img class="show-aud" src="img/aa-logo-rev.svg" alt="Advance Audio" width="150" height="31">
+    <img class="show-nzd logo-ao" src="img/advanceone-reversed.png" alt="Advance One" width="180" height="30">
+    <p data-mk="dist">Thorens is distributed in Australia by Advance Audio Australia. Range guide prepared by Advance Audio for our dealer network and their customers.</p>
+    <p class="fine"><span data-mk="fine">Recommended retail prices in AUD including GST, 2027.</span> Prices and specifications may change without notice. E&amp;OE. Product images courtesy of Thorens GmbH.</p>
   </div>
 </footer>
 

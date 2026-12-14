@@ -23,7 +23,7 @@ window.THORENS = {
             { finish: "Green / gold", sku: "6624204440" },
             { finish: "Silver / black", sku: "6624204441" }
           ],
-          rrp: 399999
+          rrp: 399999, nzd: 514999
         }
       ]
     },
@@ -49,7 +49,7 @@ window.THORENS = {
             { finish: "Black high gloss", sku: "6624204322" },
             { finish: "Walnut high gloss", sku: "6624204323" }
           ],
-          rrp: 1299
+          rrp: 1299, nzd: 1699
         }
       ]
     },
@@ -72,7 +72,7 @@ window.THORENS = {
             "Aluminium platter with damping ring"
           ],
           variants: [{ finish: "Black high gloss", sku: "6624204116" }],
-          rrp: 899
+          rrp: 899, nzd: 1149
         },
         {
           name: "TD 204",
@@ -89,7 +89,7 @@ window.THORENS = {
             { finish: "Black high gloss", sku: "6624204402" },
             { finish: "Walnut high gloss", sku: "6624204403" }
           ],
-          rrp: 1399
+          rrp: 1399, nzd: 1799
         }
       ]
     },
@@ -116,7 +116,7 @@ window.THORENS = {
             { finish: "Walnut high gloss", sku: "6624204178" },
             { finish: "Oak matt", sku: "6624204546" }
           ],
-          rrp: 1599
+          rrp: 1599, nzd: 2099
         },
         {
           name: "TD 403 DD",
@@ -134,7 +134,7 @@ window.THORENS = {
             { finish: "Walnut high gloss", sku: "6624204347" },
             { finish: "Oak matt", sku: "6624204549" }
           ],
-          rrp: 2499
+          rrp: 2499, nzd: 3199
         },
         {
           name: "TD 404 DD",
@@ -153,7 +153,7 @@ window.THORENS = {
             { finish: "Walnut high gloss", sku: "6624204530" },
             { finish: "Oak matt", sku: "6624204531" }
           ],
-          rrp: 8199
+          rrp: 8199, nzd: 10499
         },
         {
           name: "TD 124 DD",
@@ -170,7 +170,7 @@ window.THORENS = {
                 "RCA and balanced XLR outputs, external power supply"
               ],
               variants: [{ finish: "Standard", sku: "6624204241" }],
-              rrp: 14499
+              rrp: 14499, nzd: 18499
             },
             {
               name: "TD 124 DD Exclusive",
@@ -182,7 +182,7 @@ window.THORENS = {
                 "Designed around the EMT Tondose 124 Exclusive (sold separately)"
               ],
               variants: [{ finish: "Walnut high gloss", sku: "6624204543" }],
-              rrp: 21999
+              rrp: 21999, nzd: 28499
             }
           ]
         }
@@ -210,7 +210,7 @@ window.THORENS = {
             { finish: "Black high gloss", sku: "6624204348" },
             { finish: "Walnut high gloss", sku: "6624204349" }
           ],
-          rrp: 3599
+          rrp: 3599, nzd: 4699
         },
         {
           name: "TD 1600 with TP 160",
@@ -228,7 +228,7 @@ window.THORENS = {
             { finish: "Walnut high gloss", sku: "6624204427" },
             { finish: "Oak matt", sku: "6624204558", isNew: true }
           ],
-          rrp: 6399
+          rrp: 6399, nzd: 8299
         },
         {
           name: "TD 1601 with TP 160",
@@ -246,7 +246,7 @@ window.THORENS = {
             { finish: "Walnut high gloss", sku: "6624204425" },
             { finish: "Oak matt", sku: "6624204559", isNew: true }
           ],
-          rrp: 7299
+          rrp: 7299, nzd: 9399
         }
       ]
     }
@@ -255,7 +255,7 @@ window.THORENS = {
   /* Comparison table (Thorens datasheets / product pages) */
   compareRows: [
     ["Range", "range"],
-    ["RRP (AUD inc. GST)", "rrp"],
+    ["RRP (inc. GST)", "rrp"],
     ["Operation", "op"],
     ["Drive", "drive"],
     ["Motor", "motor"],
@@ -271,18 +271,18 @@ window.THORENS = {
     ["Weight", "wt"]
   ],
   compare: [
-    { model: "New Reference", range: "New Reference", rrp: 399999, op: "Manual", drive: "Precision belt, hydrodynamic disc bearing", motor: "3-phase synchronous, quartz control", speeds: "33⅓", platter: "Actively isolated (Seismion)", arm: "Up to 3 bases: 9\", 10\", 12\"", cart: "Configured to order", phono: "No", out: "—", psu: "—", fin: "Green/gold, silver/black", dim: "—", wt: "—" },
-    { model: "TD 102 A", range: "Automatic", rrp: 1299, op: "Fully automatic", drive: "Internal belt", motor: "Electronically controlled DC", speeds: "33⅓, 45", platter: "12\" die-cast aluminium", arm: "TP 72 carbon", cart: "AT-VM95E", phono: "Yes (switchable MM)", out: "RCA", psu: "12 V DC adaptor", fin: "Black, walnut", dim: "420 × 141 × 360 mm", wt: "5.4 kg" },
-    { model: "TD 201", range: "Midrange", rrp: 899, op: "Manual", drive: "Internal belt", motor: "DC", speeds: "33⅓, 45", platter: "Aluminium, damping ring", arm: "TP 71, detachable headshell", cart: "AT 3600", phono: "Yes (switchable MM)", out: "RCA", psu: "12 V DC adaptor", fin: "Black", dim: "420 × 121 × 355 mm", wt: "3.9 kg" },
-    { model: "TD 204", range: "Midrange", rrp: 1399, op: "Manual", drive: "Belt", motor: "DC", speeds: "33⅓, 45", platter: "Die-cast aluminium, damping ring", arm: "TP 120 9\" J-shape, SME headshell", cart: "AT95E", phono: "Yes (switchable MM)", out: "RCA", psu: "12 V DC adaptor", fin: "Black, walnut", dim: "420 × 145 × 360 mm", wt: "4.2 kg" },
-    { model: "TD 402 DD", range: "Direct Drive", rrp: 1599, op: "Auto start / auto stop", drive: "Direct drive", motor: "DC", speeds: "33⅓, 45", platter: "Damped aluminium", arm: "TP 72 carbon, detachable headshell", cart: "AT-VM95E", phono: "Yes (switchable MM)", out: "RCA", psu: "24 V DC external", fin: "Black, walnut, oak matt", dim: "420 × 141 × 360 mm", wt: "5.8 kg" },
-    { model: "TD 403 DD", range: "Direct Drive", rrp: 2499, op: "Manual", drive: "Direct drive", motor: "24 V DC", speeds: "33⅓, 45", platter: "12\" 1.4 kg die-cast, 22 mm", arm: "TP 150, SME headshell", cart: "Ortofon 2M Blue", phono: "No", out: "RCA", psu: "24 V DC external", fin: "Black, walnut, oak matt", dim: "420 × 136 × 360 mm", wt: "7.2 kg" },
-    { model: "TD 404 DD", range: "Direct Drive", rrp: 8199, op: "Manual, electronic lift, auto stop", drive: "Direct drive", motor: "Fully electronically controlled DC", speeds: "33⅓, 45, 78", platter: "12\" 3.7 kg aluminium/rubber sandwich", arm: "TP 160 knife-edge", cart: "None (dealer choice)", phono: "No", out: "RCA + balanced XLR", psu: "24 V DC (TPN 124 optional)", fin: "Black, walnut, oak matt", dim: "450 × 155 × 368 mm", wt: "12.5 kg" },
-    { model: "TD 124 DD", range: "Direct Drive", rrp: 14499, op: "Manual, electric lift", drive: "High-precision direct drive", motor: "DC", speeds: "33⅓, 45", platter: "3.5 kg aluminium", arm: "TP 124 9\"", cart: "None (SPU TD 124 optional)", phono: "No", out: "RCA + balanced XLR", psu: "External power supply", fin: "Standard", dim: "425 × 185 × 350 mm", wt: "11.5 kg (excl. PSU)" },
-    { model: "TD 124 DD Exclusive", range: "Direct Drive", rrp: 21999, op: "Manual, electric lift", drive: "Direct drive", motor: "Fully electronically controlled DC", speeds: "33⅓, 45", platter: "3.5 kg aluminium + 5 mm copper", arm: "TP 124 12\", pure-silver wiring", cart: "None (EMT Tondose 124 optional)", phono: "No", out: "RCA + balanced XLR", psu: "TPN 124 linear (included)", fin: "Walnut high gloss", dim: "510 × 190 × 352 mm", wt: "15 kg (excl. PSU)" },
-    { model: "TD 1500", range: "Subchassis", rrp: 3599, op: "Manual", drive: "Belt, sprung subchassis", motor: "Encoder-controlled DC", speeds: "33⅓, 45", platter: "12\" 1.4 kg die-cast, 22 mm", arm: "TP 150, SME headshell", cart: "Ortofon 2M Bronze", phono: "No", out: "RCA + balanced XLR", psu: "12 V external", fin: "Black, walnut", dim: "420 × 161 × 360 mm", wt: "7.9 kg" },
-    { model: "TD 1600", range: "Subchassis", rrp: 6399, op: "Manual", drive: "Belt, sprung subchassis", motor: "Electronically controlled AC synchronous", speeds: "33⅓, 45", platter: "12\" 4.2 kg two-part aluminium", arm: "TP 160 knife-edge", cart: "None (TAS 1600 suggested)", phono: "No", out: "RCA + balanced XLR", psu: "TPN 1600 linear, toroidal", fin: "Black, walnut, oak matt", dim: "454 × 180 × 369 mm", wt: "11 kg" },
-    { model: "TD 1601", range: "Subchassis", rrp: 7299, op: "Manual, electric lift, auto stop", drive: "Belt, sprung subchassis", motor: "Electronically controlled AC synchronous", speeds: "33⅓, 45", platter: "12\" 4.2 kg two-part aluminium", arm: "TP 160 knife-edge", cart: "None (TAS 1600 suggested)", phono: "No", out: "RCA + balanced XLR", psu: "TPN 1600 linear, toroidal", fin: "Black, walnut, oak matt", dim: "454 × 180 × 369 mm", wt: "11 kg" }
+    { model: "New Reference", range: "New Reference", rrp: 399999, nzd: 514999, op: "Manual", drive: "Precision belt, hydrodynamic disc bearing", motor: "3-phase synchronous, quartz control", speeds: "33⅓", platter: "Actively isolated (Seismion)", arm: "Up to 3 bases: 9\", 10\", 12\"", cart: "Configured to order", phono: "No", out: "—", psu: "—", fin: "Green/gold, silver/black", dim: "—", wt: "—" },
+    { model: "TD 102 A", range: "Automatic", rrp: 1299, nzd: 1699, op: "Fully automatic", drive: "Internal belt", motor: "Electronically controlled DC", speeds: "33⅓, 45", platter: "12\" die-cast aluminium", arm: "TP 72 carbon", cart: "AT-VM95E", phono: "Yes (switchable MM)", out: "RCA", psu: "12 V DC adaptor", fin: "Black, walnut", dim: "420 × 141 × 360 mm", wt: "5.4 kg" },
+    { model: "TD 201", range: "Midrange", rrp: 899, nzd: 1149, op: "Manual", drive: "Internal belt", motor: "DC", speeds: "33⅓, 45", platter: "Aluminium, damping ring", arm: "TP 71, detachable headshell", cart: "AT 3600", phono: "Yes (switchable MM)", out: "RCA", psu: "12 V DC adaptor", fin: "Black", dim: "420 × 121 × 355 mm", wt: "3.9 kg" },
+    { model: "TD 204", range: "Midrange", rrp: 1399, nzd: 1799, op: "Manual", drive: "Belt", motor: "DC", speeds: "33⅓, 45", platter: "Die-cast aluminium, damping ring", arm: "TP 120 9\" J-shape, SME headshell", cart: "AT95E", phono: "Yes (switchable MM)", out: "RCA", psu: "12 V DC adaptor", fin: "Black, walnut", dim: "420 × 145 × 360 mm", wt: "4.2 kg" },
+    { model: "TD 402 DD", range: "Direct Drive", rrp: 1599, nzd: 2099, op: "Auto start / auto stop", drive: "Direct drive", motor: "DC", speeds: "33⅓, 45", platter: "Damped aluminium", arm: "TP 72 carbon, detachable headshell", cart: "AT-VM95E", phono: "Yes (switchable MM)", out: "RCA", psu: "24 V DC external", fin: "Black, walnut, oak matt", dim: "420 × 141 × 360 mm", wt: "5.8 kg" },
+    { model: "TD 403 DD", range: "Direct Drive", rrp: 2499, nzd: 3199, op: "Manual", drive: "Direct drive", motor: "24 V DC", speeds: "33⅓, 45", platter: "12\" 1.4 kg die-cast, 22 mm", arm: "TP 150, SME headshell", cart: "Ortofon 2M Blue", phono: "No", out: "RCA", psu: "24 V DC external", fin: "Black, walnut, oak matt", dim: "420 × 136 × 360 mm", wt: "7.2 kg" },
+    { model: "TD 404 DD", range: "Direct Drive", rrp: 8199, nzd: 10499, op: "Manual, electronic lift, auto stop", drive: "Direct drive", motor: "Fully electronically controlled DC", speeds: "33⅓, 45, 78", platter: "12\" 3.7 kg aluminium/rubber sandwich", arm: "TP 160 knife-edge", cart: "None (dealer choice)", phono: "No", out: "RCA + balanced XLR", psu: "24 V DC (TPN 124 optional)", fin: "Black, walnut, oak matt", dim: "450 × 155 × 368 mm", wt: "12.5 kg" },
+    { model: "TD 124 DD", range: "Direct Drive", rrp: 14499, nzd: 18499, op: "Manual, electric lift", drive: "High-precision direct drive", motor: "DC", speeds: "33⅓, 45", platter: "3.5 kg aluminium", arm: "TP 124 9\"", cart: "None (SPU TD 124 optional)", phono: "No", out: "RCA + balanced XLR", psu: "External power supply", fin: "Standard", dim: "425 × 185 × 350 mm", wt: "11.5 kg (excl. PSU)" },
+    { model: "TD 124 DD Exclusive", range: "Direct Drive", rrp: 21999, nzd: 28499, op: "Manual, electric lift", drive: "Direct drive", motor: "Fully electronically controlled DC", speeds: "33⅓, 45", platter: "3.5 kg aluminium + 5 mm copper", arm: "TP 124 12\", pure-silver wiring", cart: "None (EMT Tondose 124 optional)", phono: "No", out: "RCA + balanced XLR", psu: "TPN 124 linear (included)", fin: "Walnut high gloss", dim: "510 × 190 × 352 mm", wt: "15 kg (excl. PSU)" },
+    { model: "TD 1500", range: "Subchassis", rrp: 3599, nzd: 4699, op: "Manual", drive: "Belt, sprung subchassis", motor: "Encoder-controlled DC", speeds: "33⅓, 45", platter: "12\" 1.4 kg die-cast, 22 mm", arm: "TP 150, SME headshell", cart: "Ortofon 2M Bronze", phono: "No", out: "RCA + balanced XLR", psu: "12 V external", fin: "Black, walnut", dim: "420 × 161 × 360 mm", wt: "7.9 kg" },
+    { model: "TD 1600", range: "Subchassis", rrp: 6399, nzd: 8299, op: "Manual", drive: "Belt, sprung subchassis", motor: "Electronically controlled AC synchronous", speeds: "33⅓, 45", platter: "12\" 4.2 kg two-part aluminium", arm: "TP 160 knife-edge", cart: "None (TAS 1600 suggested)", phono: "No", out: "RCA + balanced XLR", psu: "TPN 1600 linear, toroidal", fin: "Black, walnut, oak matt", dim: "454 × 180 × 369 mm", wt: "11 kg" },
+    { model: "TD 1601", range: "Subchassis", rrp: 7299, nzd: 9399, op: "Manual, electric lift, auto stop", drive: "Belt, sprung subchassis", motor: "Electronically controlled AC synchronous", speeds: "33⅓, 45", platter: "12\" 4.2 kg two-part aluminium", arm: "TP 160 knife-edge", cart: "None (TAS 1600 suggested)", phono: "No", out: "RCA + balanced XLR", psu: "TPN 1600 linear, toroidal", fin: "Black, walnut, oak matt", dim: "454 × 180 × 369 mm", wt: "11 kg" }
   ],
 
   tonearms: {
@@ -302,7 +302,7 @@ window.THORENS = {
           "Baerwald / Löfgren A geometry, 5-pin DIN output"
         ],
         variants: [{ finish: "", sku: "6624204447" }],
-        rrp: 3399
+        rrp: 3399, nzd: 4399
       }
     ]
   },
@@ -322,7 +322,7 @@ window.THORENS = {
           "Made in Japan, 8.2 g"
         ],
         variants: [{ finish: "", sku: "6624204370" }],
-        rrp: 1399
+        rrp: 1399, nzd: 1799
       },
       {
         name: "TAS 1600",
@@ -335,7 +335,7 @@ window.THORENS = {
           "Resonance-optimised aluminium body, made in Japan"
         ],
         variants: [{ finish: "", sku: "6624204258" }],
-        rrp: 2099
+        rrp: 2099, nzd: 2699
       },
       {
         name: "SPU TD 124",
@@ -348,7 +348,7 @@ window.THORENS = {
           "Integrated headshell, 30 g"
         ],
         variants: [{ finish: "", sku: "6624204315" }],
-        rrp: 3599
+        rrp: 3599, nzd: 4699
       },
       {
         name: "EMT x Thorens Tondose 124 Exclusive",
@@ -361,7 +361,7 @@ window.THORENS = {
           "SME connector, champagne finish"
         ],
         variants: [{ finish: "", sku: "6624204542" }],
-        rrp: 9199
+        rrp: 9199, nzd: 11999
       }
     ]
   },
@@ -380,7 +380,7 @@ window.THORENS = {
           "External 24 V DC supply"
         ],
         variants: [{ finish: "Black", sku: "9999303" }],
-        rrp: 259
+        rrp: 259, nzd: 339
       },
       {
         name: "MM-008",
@@ -393,7 +393,7 @@ window.THORENS = {
           "Brushed aluminium front, 24 V DC supply"
         ],
         variants: [{ finish: "Silver", sku: "9999304" }],
-        rrp: 699
+        rrp: 699, nzd: 899
       },
       {
         name: "MM-008 ADC",
@@ -405,7 +405,7 @@ window.THORENS = {
           "Record at up to 96 kHz to a Mac or PC"
         ],
         variants: [{ finish: "Silver", sku: "9999305" }],
-        rrp: 899
+        rrp: 899, nzd: 1149
       },
       {
         name: "MC 1600",
@@ -420,7 +420,7 @@ window.THORENS = {
           "Configurable RGB logo illumination"
         ],
         variants: [{ finish: "Black", sku: "6624204539" }],
-        rrp: 3999
+        rrp: 3999, nzd: 5199
       }
     ]
   },
@@ -431,8 +431,8 @@ window.THORENS = {
       name: "Racks and Power Supplies",
       intro: "Dedicated support and power upgrades for the top of the range.",
       items: [
-        { sku: "6624204443", name: "New Reference Rack", desc: "Dedicated equipment rack for the New Reference turntable.", rrp: 27499 },
-        { sku: "6624204544", name: "TPN 124 linear power supply", desc: "External linear supply. Optional upgrade for the TD 404 DD and TD 124 DD; included with the TD 124 DD Exclusive.", rrp: 899 }
+        { sku: "6624204443", name: "New Reference Rack", desc: "Dedicated equipment rack for the New Reference turntable.", rrp: 27499, nzd: 35499 },
+        { sku: "6624204544", name: "TPN 124 linear power supply", desc: "External linear supply. Optional upgrade for the TD 404 DD and TD 124 DD; included with the TD 124 DD Exclusive.", rrp: 899, nzd: 1149 }
       ]
     },
     {
@@ -440,16 +440,16 @@ window.THORENS = {
       name: "Cleaning and Care",
       intro: "Keep records, styli and bearings in showroom condition.",
       items: [
-        { sku: "6624204417", name: "CA 800 antistatic vinyl cleaning arm", desc: "Aluminium arm with goat hair and carbon-fibre bristles that sweeps the record while it plays. Height adjustable.", rrp: 209 },
-        { sku: "6800150", name: "Cleaning set in wooden box", desc: "Complete record care set presented in a Thorens wooden box.", rrp: 169 },
-        { sku: "6800155", name: "Vinyl brush, goat hair", desc: "Soft goat-hair brush for dry-cleaning records.", rrp: 89.95 },
-        { sku: "6800152", name: "Velvet record brush", desc: "Classic velvet pad for lifting dust from the grooves.", rrp: 44.95 },
-        { sku: "6800153", name: "Carbon brush", desc: "Carbon-fibre brush to remove dust and static.", rrp: 24.95 },
-        { sku: "6800154", name: "Stylus cleaning set", desc: "Brush and fluid to keep the stylus clean.", rrp: 29.95 },
-        { sku: "6624204520", name: "Digital high-precision stylus gauge", desc: "Electronic scale for setting tracking force accurately.", rrp: 119 },
-        { sku: "6800198", name: "Thorens stylus gauge", desc: "Simple tracking-force gauge for quick checks.", rrp: 24.95 },
-        { sku: "6624204171", name: "Thorens bearing oil, 10 ml", desc: "Lubricant for Thorens platter bearings.", rrp: 19.95 },
-        { sku: "9999314", name: "Thorens stabiliser, chrome", desc: "Record weight in a wooden box, new version. Couples the record to the platter.", rrp: 259 }
+        { sku: "6624204417", name: "CA 800 antistatic vinyl cleaning arm", desc: "Aluminium arm with goat hair and carbon-fibre bristles that sweeps the record while it plays. Height adjustable.", rrp: 209, nzd: 269 },
+        { sku: "6800150", name: "Cleaning set in wooden box", desc: "Complete record care set presented in a Thorens wooden box.", rrp: 169, nzd: 219 },
+        { sku: "6800155", name: "Vinyl brush, goat hair", desc: "Soft goat-hair brush for dry-cleaning records.", rrp: 89.95, nzd: 119 },
+        { sku: "6800152", name: "Velvet record brush", desc: "Classic velvet pad for lifting dust from the grooves.", rrp: 44.95, nzd: 59.95 },
+        { sku: "6800153", name: "Carbon brush", desc: "Carbon-fibre brush to remove dust and static.", rrp: 24.95, nzd: 34.95 },
+        { sku: "6800154", name: "Stylus cleaning set", desc: "Brush and fluid to keep the stylus clean.", rrp: 29.95, nzd: 39.95 },
+        { sku: "6624204520", name: "Digital high-precision stylus gauge", desc: "Electronic scale for setting tracking force accurately.", rrp: 119, nzd: 159 },
+        { sku: "6800198", name: "Thorens stylus gauge", desc: "Simple tracking-force gauge for quick checks.", rrp: 24.95, nzd: 34.95 },
+        { sku: "6624204171", name: "Thorens bearing oil, 10 ml", desc: "Lubricant for Thorens platter bearings.", rrp: 19.95, nzd: 29.95 },
+        { sku: "9999314", name: "Thorens stabiliser, chrome", desc: "Record weight in a wooden box, new version. Couples the record to the platter.", rrp: 259, nzd: 339 }
       ]
     },
     {
@@ -457,10 +457,10 @@ window.THORENS = {
       name: "Platter Mats and Isolation",
       intro: "Tune the record interface and decouple the turntable from its furniture.",
       items: [
-        { sku: "9800901", name: "Platter mat DM208", desc: "Replacement Thorens platter mat.", rrp: 54.95 },
-        { sku: "9801041", name: "Leather turntable mat, black", desc: "Leather platter mat.", rrp: 119 },
-        { sku: "9801042", name: "Leather turntable mat, brown", desc: "Leather platter mat.", rrp: 119 },
-        { sku: "9999318", name: "TAB 1600 absorber base", desc: "MDF, fabric and acoustic-foam sandwich that decouples the turntable to stop acoustic feedback. 450 × 45 × 378 mm.", rrp: 299 }
+        { sku: "9800901", name: "Platter mat DM208", desc: "Replacement Thorens platter mat.", rrp: 54.95, nzd: 74.95 },
+        { sku: "9801041", name: "Leather turntable mat, black", desc: "Leather platter mat.", rrp: 119, nzd: 159 },
+        { sku: "9801042", name: "Leather turntable mat, brown", desc: "Leather platter mat.", rrp: 119, nzd: 159 },
+        { sku: "9999318", name: "TAB 1600 absorber base", desc: "MDF, fabric and acoustic-foam sandwich that decouples the turntable to stop acoustic feedback. 450 × 45 × 378 mm.", rrp: 299, nzd: 389 }
       ]
     },
     {
@@ -468,14 +468,14 @@ window.THORENS = {
       name: "Spare Parts | Belts",
       intro: "Genuine Thorens drive belts for current and classic models.",
       items: [
-        { sku: "6800574", name: "Thorens belt, standard", desc: "Standard Thorens drive belt.", rrp: 39.95 },
-        { sku: "BE1744506B", name: "Belt for TD 201, TD 202, TD 204, TD 101 A, TD 102 A, TD 1500", desc: "Drive belt for current belt-drive models.", rrp: 39.95 },
-        { sku: "6800580", name: "Belt for TD 280 MKIV", desc: "Replacement belt for the classic TD 280 MKIV.", rrp: 44.95 },
-        { sku: "6800581", name: "Belt for TD 124", desc: "Replacement belt for the TD 124.", rrp: 44.95 },
-        { sku: "6800582", name: "Belt for TD 180", desc: "Replacement belt for the classic TD 180.", rrp: 44.95 },
-        { sku: "6824209", name: "Belt for Reference", desc: "Replacement belt for the Thorens Reference.", rrp: 69.95 },
-        { sku: "6826130", name: "Belt for Prestige", desc: "Replacement belt for the Thorens Prestige.", rrp: 69.95 },
-        { sku: "9800866", name: "Belt for Thorens new line incl. Acryl", desc: "Belt for current models, including Acryl versions.", rrp: 69.95 }
+        { sku: "6800574", name: "Thorens belt, standard", desc: "Standard Thorens drive belt.", rrp: 39.95, nzd: 54.95 },
+        { sku: "BE1744506B", name: "Belt for TD 201, TD 202, TD 204, TD 101 A, TD 102 A, TD 1500", desc: "Drive belt for current belt-drive models.", rrp: 39.95, nzd: 54.95 },
+        { sku: "6800580", name: "Belt for TD 280 MKIV", desc: "Replacement belt for the classic TD 280 MKIV.", rrp: 44.95, nzd: 59.95 },
+        { sku: "6800581", name: "Belt for TD 124", desc: "Replacement belt for the TD 124.", rrp: 44.95, nzd: 59.95 },
+        { sku: "6800582", name: "Belt for TD 180", desc: "Replacement belt for the classic TD 180.", rrp: 44.95, nzd: 59.95 },
+        { sku: "6824209", name: "Belt for Reference", desc: "Replacement belt for the Thorens Reference.", rrp: 69.95, nzd: 94.95 },
+        { sku: "6826130", name: "Belt for Prestige", desc: "Replacement belt for the Thorens Prestige.", rrp: 69.95, nzd: 94.95 },
+        { sku: "9800866", name: "Belt for Thorens new line incl. Acryl", desc: "Belt for current models, including Acryl versions.", rrp: 69.95, nzd: 94.95 }
       ]
     },
     {
@@ -483,8 +483,8 @@ window.THORENS = {
       name: "Spare Parts | Dustcovers",
       intro: "Replacement acrylic dust covers.",
       items: [
-        { sku: "PT5830104", name: "Dustcover for TD 1600 / TD 1601", desc: "Replacement dust cover.", rrp: 99.95 },
-        { sku: "PT5830105", name: "Dustcover for TD 101 A, 102 A, 201, 202, 204, 402 DD, 403 DD, 1500", desc: "Replacement dust cover.", rrp: 99.95 }
+        { sku: "PT5830104", name: "Dustcover for TD 1600 / TD 1601", desc: "Replacement dust cover.", rrp: 99.95, nzd: 129 },
+        { sku: "PT5830105", name: "Dustcover for TD 101 A, 102 A, 201, 202, 204, 402 DD, 403 DD, 1500", desc: "Replacement dust cover.", rrp: 99.95, nzd: 129 }
       ]
     }
   ]
