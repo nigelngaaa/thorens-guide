@@ -172,14 +172,62 @@
       .join("");
     table.innerHTML = head + "<tbody>" + body + "</tbody>";
   }
+  // Horizontal scroll helpers: top scrollbar, arrows, count and edge fades
+  const wrap = document.getElementById("tableWrap");
+  const shell = document.getElementById("tableShell");
+  const top = document.getElementById("topScroll");
+  const topInner = document.getElementById("topScrollInner");
+  const tools = document.getElementById("tableTools");
+  const countEl = document.getElementById("tableCount");
+  const prev = document.getElementById("tPrev");
+  const next = document.getElementById("tNext");
+  function colW() { const th = table.querySelector("thead th:not(.stub)"); return th ? th.getBoundingClientRect().width : 160; }
+  function updateScrollUI() {
+    const max = wrap.scrollWidth - wrap.clientWidth;
+    const scrollable = max > 2;
+    topInner.style.width = wrap.scrollWidth + "px";
+    top.hidden = !scrollable;
+    tools.classList.toggle("is-static", !scrollable);
+    shell.classList.toggle("more-left", scrollable && wrap.scrollLeft > 2);
+    shell.classList.toggle("more-right", scrollable && wrap.scrollLeft < max - 2);
+    prev.disabled = !scrollable || wrap.scrollLeft <= 2;
+    next.disabled = !scrollable || wrap.scrollLeft >= max - 2;
+    const ths = [...table.querySelectorAll("thead th:not(.stub)")];
+    const stubW = (table.querySelector("thead .stub") || { offsetWidth: 0 }).offsetWidth;
+    const left = wrap.scrollLeft + stubW, right = wrap.scrollLeft + wrap.clientWidth;
+    const vis = ths.map((th, i) => [i, th.offsetLeft, th.offsetLeft + th.offsetWidth]).filter(([, a, b]) => a >= left - 4 && b <= right + 4);
+    const total = ths.length;
+    const hint = ` <span class="table-hint">· scroll or use the arrows to see more</span>`;
+    if (!scrollable) countEl.textContent = `${total} model${total > 1 ? "s" : ""}`;
+    else if (!vis.length) countEl.innerHTML = `${total} models` + hint;
+    else {
+      const a = vis[0][0] + 1, z = vis[vis.length - 1][0] + 1;
+      countEl.innerHTML = (a === z ? `Model ${a} of ${total}` : `Models ${a}–${z} of ${total}`) + hint;
+    }
+  }
+  let topSetTo = -1, wrapSetTo = -1;
+  wrap.addEventListener("scroll", () => {
+    if (Math.abs(wrap.scrollLeft - wrapSetTo) > 1) { topSetTo = wrap.scrollLeft; top.scrollLeft = wrap.scrollLeft; }
+    updateScrollUI();
+  }, { passive: true });
+  top.addEventListener("scroll", () => {
+    if (Math.abs(top.scrollLeft - topSetTo) > 1) { wrapSetTo = top.scrollLeft; wrap.scrollLeft = top.scrollLeft; }
+  }, { passive: true });
+  prev.addEventListener("click", () => wrap.scrollBy({ left: -colW() * 3, behavior: "smooth" }));
+  next.addEventListener("click", () => wrap.scrollBy({ left: colW() * 3, behavior: "smooth" }));
+  window.addEventListener("resize", updateScrollUI);
   chips.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-range]");
     if (!b) return;
     active = b.dataset.range;
     chips.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     renderTable();
+    wrap.scrollLeft = 0;
+    updateScrollUI();
   });
   renderTable();
+  updateScrollUI();
+  window.addEventListener("load", updateScrollUI);
 
   // Search
   const input = document.getElementById("search");

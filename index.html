@@ -76,8 +76,18 @@
       <p>Key specifications side by side. Filter by range to narrow the table.</p>
     </header>
     <div class="chips" id="compareChips" role="group" aria-label="Filter comparison by range"></div>
-    <div class="table-wrap" tabindex="0" aria-label="Turntable comparison table, scroll sideways for more models">
-      <table class="compare" id="compareTable"></table>
+    <div class="table-tools" id="tableTools">
+      <p class="table-count" id="tableCount" aria-live="polite"></p>
+      <div class="table-nav">
+        <button type="button" class="tnav" id="tPrev" aria-label="Scroll to previous models">&#8592;</button>
+        <button type="button" class="tnav" id="tNext" aria-label="Scroll to more models">&#8594;</button>
+      </div>
+    </div>
+    <div class="top-scroll" id="topScroll" aria-hidden="true"><div id="topScrollInner"></div></div>
+    <div class="table-shell" id="tableShell">
+      <div class="table-wrap" id="tableWrap" tabindex="0" aria-label="Turntable comparison table, scroll sideways for more models">
+        <table class="compare" id="compareTable"></table>
+      </div>
     </div>
     <p class="fine">Specifications from Thorens datasheets and product pages. Dimensions exclude packaging.</p>
   </section>

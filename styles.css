@@ -285,3 +285,28 @@ html:not([data-cur="NZD"]) .show-nzd, html[data-cur="NZD"] .show-aud { display: 
   .search { order: 2; width: 100%; }
   .search input { width: 100%; }
 }
+
+/* Comparison table scroll affordances */
+.table-tools { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 10px; }
+.table-count { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--text-on-ink); }
+.table-hint { color: var(--muted-on-ink); font-weight: 600; letter-spacing: .1em; }
+.table-nav { display: flex; gap: 8px; flex-shrink: 0; }
+.tnav { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(235,236,237,.35); background: transparent; color: var(--text-on-ink); font-size: 1.05rem; cursor: pointer; display: grid; place-items: center; transition: background .2s, border-color .2s, opacity .2s; }
+.tnav:hover:not(:disabled) { background: var(--red); border-color: var(--red); }
+.tnav:disabled { opacity: .3; cursor: default; }
+.table-tools.is-static .table-nav { display: none; }
+.top-scroll { overflow-x: auto; overflow-y: hidden; height: 14px; margin-bottom: 8px; scrollbar-color: var(--copper-soft) var(--ink-3); scrollbar-width: thin; }
+.top-scroll > div { height: 1px; }
+.top-scroll[hidden] { display: none; }
+.top-scroll::-webkit-scrollbar { height: 8px; }
+.top-scroll::-webkit-scrollbar-track { background: var(--ink-3); border-radius: 999px; }
+.top-scroll::-webkit-scrollbar-thumb { background: var(--copper-soft); border-radius: 999px; }
+.table-wrap { scrollbar-color: var(--copper-soft) var(--ink-3); scrollbar-width: thin; }
+.table-wrap::-webkit-scrollbar { height: 8px; }
+.table-wrap::-webkit-scrollbar-track { background: var(--ink-3); }
+.table-wrap::-webkit-scrollbar-thumb { background: var(--copper-soft); border-radius: 999px; }
+.table-shell { position: relative; }
+.table-shell::after { content: ""; position: absolute; top: 1px; bottom: 1px; right: 1px; width: 72px; pointer-events: none; border-radius: 0 var(--radius) var(--radius) 0; background: linear-gradient(90deg, rgba(26,28,31,0), rgba(26,28,31,.95)); opacity: 0; transition: opacity .25s; }
+.table-shell.more-right::after { opacity: 1; }
+@media (max-width: 640px) { .table-hint { display: none; } }
+@media print { .table-tools, .top-scroll { display: none !important; } .table-shell::after { display: none; } }
