@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thorens Range Guide | Australia</title>
+<meta name="description" content="The Thorens range in Australia: turntables, tonearms, cartridges, phono preamplifiers and accessories, with RRP in AUD.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,500,700&f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a href="#top" class="brand" aria-label="Thorens range guide home">
+      <img src="img/logo.svg" alt="Thorens" width="132" height="28">
+      <span class="brand__sub">Range Guide · Australia</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#turntables">Turntables</a>
+      <a href="#compare">Compare</a>
+      <a href="#tonearms">Tonearms</a>
+      <a href="#cartridges">Cartridges</a>
+      <a href="#phono">Phono</a>
+      <a href="#accessories">Accessories</a>
+    </nav>
+    <label class="search">
+      <span class="sr-only">Search the range</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search model or SKU" autocomplete="off">
+    </label>
+  </div>
+  <div id="searchResults" class="search-results" hidden></div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero__text">
+      <p class="eyebrow">Since 1883 · Designed in Germany</p>
+      <h1>The Thorens range</h1>
+      <p class="lede">From a first plug-and-play turntable to the New Reference, every Thorens currently available in Australia, with what makes each range different and its recommended retail price.</p>
+      <div class="hero__links">
+        <a class="btn btn--solid" href="#turntables">Explore turntables</a>
+        <a class="btn" href="#compare">Compare models</a>
+      </div>
+      <p class="hero__note">All prices are recommended retail in Australian dollars, including GST.</p>
+    </div>
+    <figure class="hero__img">
+      <img src="img/hero.jpg" alt="Thorens TD 124 DD Exclusive in walnut high gloss with copper platter" width="1800" height="1199">
+    </figure>
+  </section>
+
+  <section class="master" id="turntables" aria-labelledby="tt-h">
+    <header class="master__head">
+      <p class="eyebrow">01</p>
+      <h2 id="tt-h">Turntables</h2>
+      <p>Five ranges, each built around a different way of spinning a record.</p>
+    </header>
+    <div id="rangeStrip" class="range-strip"></div>
+    <div id="turntableRanges"></div>
+  </section>
+
+  <section class="master master--compare" id="compare" aria-labelledby="cmp-h">
+    <header class="master__head">
+      <p class="eyebrow">At a glance</p>
+      <h2 id="cmp-h">Turntable comparison</h2>
+      <p>Key specifications side by side. Filter by range to narrow the table.</p>
+    </header>
+    <div class="chips" id="compareChips" role="group" aria-label="Filter comparison by range"></div>
+    <div class="table-wrap" tabindex="0" aria-label="Turntable comparison table, scroll sideways for more models">
+      <table class="compare" id="compareTable"></table>
+    </div>
+    <p class="fine">Specifications from Thorens datasheets and product pages. Dimensions exclude packaging.</p>
+  </section>
+
+  <section class="master" id="tonearms" aria-labelledby="ta-h">
+    <header class="master__head">
+      <p class="eyebrow">02</p>
+      <h2 id="ta-h">Tonearms</h2>
+      <p id="tonearmIntro"></p>
+    </header>
+    <div class="grid" id="tonearmGrid"></div>
+  </section>
+
+  <section class="master" id="cartridges" aria-labelledby="ca-h">
+    <header class="master__head">
+      <p class="eyebrow">03</p>
+      <h2 id="ca-h">Cartridges</h2>
+      <p id="cartIntro"></p>
+    </header>
+    <div class="grid" id="cartGrid"></div>
+  </section>
+
+  <section class="master" id="phono" aria-labelledby="ph-h">
+    <header class="master__head">
+      <p class="eyebrow">04</p>
+      <h2 id="ph-h">Phono Preamplifiers</h2>
+      <p id="phonoIntro"></p>
+    </header>
+    <div class="grid" id="phonoGrid"></div>
+  </section>
+
+  <section class="master" id="accessories" aria-labelledby="ac-h">
+    <header class="master__head">
+      <p class="eyebrow">05</p>
+      <h2 id="ac-h">Accessories</h2>
+      <p>Support, care, isolation and genuine spare parts.</p>
+    </header>
+    <div class="chips chips--nav" id="accNav"></div>
+    <div id="accGroups"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <img src="img/logo.svg" alt="Thorens" width="110" height="24">
+    <p>Distributed in Australia by Advance Audio Australia.</p>
+    <p class="fine">Recommended retail prices in AUD including GST, 2027. Prices and specifications may change without notice. E&amp;OE. Product images courtesy of Thorens GmbH.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

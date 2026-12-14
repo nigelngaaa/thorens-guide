@@ -1,0 +1,219 @@
+(function () {
+  const D = window.THORENS;
+  const fmt = (n) => {
+    const hasCents = Math.round(n * 100) % 100 !== 0;
+    return "$" + n.toLocaleString("en-AU", { minimumFractionDigits: hasCents ? 2 : 0, maximumFractionDigits: 2 });
+  };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const index = []; // for search
+
+  function variantsHTML(vs) {
+    const shown = vs.filter((v) => v.finish);
+    const fin = shown.length
+      ? `<ul class="finishes" aria-label="Finishes">${shown
+          .map((v) => `<li>${esc(v.finish)}${v.isNew ? ' <span class="tag-new">New</span>' : ""}<span class="sku">${esc(v.sku)}</span></li>`)
+          .join("")}</ul>`
+      : `<p class="sku-line">SKU <span class="sku">${vs.map((v) => esc(v.sku)).join(", ")}</span></p>`;
+    return fin;
+  }
+
+  function priceHTML(rrp) {
+    return `<div class="price"><span class="price__label">RRP</span><span class="price__val">${fmt(rrp)}</span></div>`;
+  }
+
+  function imgHTML(src, alt, note) {
+    if (!src) return `<div class="card__img card__img--empty" aria-hidden="true"><span>${esc(alt)}</span></div>`;
+    return `<div class="card__img"><img src="${src}" alt="${esc(alt)}" width="550" height="366">${note ? `<span class="img-note">${esc(note)}</span>` : ""}</div>`;
+  }
+
+  function cardHTML(m, group) {
+    const id = "p-" + slug(m.name);
+    index.push({ id, name: m.name, group, rrp: m.rrp, skus: (m.variants || []).map((v) => v.sku) });
+    return `<article class="card" id="${id}">
+      ${imgHTML(m.img, m.name, m.imgNote)}
+      <div class="card__body">
+        ${m.badge ? `<p class="badge">${esc(m.badge)}</p>` : ""}${m.isNew ? `<p class="badge badge--new">New</p>` : ""}
+        <h4 class="card__title">${esc(m.name)}</h4>
+        <p class="card__tag">${esc(m.tagline)}</p>
+        <ul class="features">${m.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+        <div class="card__foot">
+          ${variantsHTML(m.variants)}
+          ${priceHTML(m.rrp)}
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function wideHTML(m, group) {
+    const id = "p-" + slug(m.name);
+    const eds = m.editions
+      .map((e) => {
+        const eid = "p-" + slug(e.name);
+        index.push({ id: eid, name: e.name, group, rrp: e.rrp, skus: e.variants.map((v) => v.sku) });
+        return `<div class="edition" id="${eid}">
+          ${imgHTML(e.img, e.name)}
+          <div class="card__body">
+            <h5 class="edition__title">${esc(e.name)}</h5>
+            <ul class="features">${e.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+            <div class="card__foot">${variantsHTML(e.variants)}${priceHTML(e.rrp)}</div>
+          </div>
+        </div>`;
+      })
+      .join("");
+    return `<article class="card card--wide" id="${id}">
+      <div class="wide__head"><h4 class="card__title">${esc(m.name)}</h4><p class="card__tag">${esc(m.tagline)}</p></div>
+      <div class="editions">${eds}</div>
+    </article>`;
+  }
+
+  // Range strip
+  const strip = document.getElementById("rangeStrip");
+  strip.innerHTML = D.turntableRanges
+    .map((r, i) => {
+      const prices = r.models.flatMap((m) => (m.editions ? m.editions.map((e) => e.rrp) : [m.rrp]));
+      const min = Math.min(...prices);
+      const count = r.models.length;
+      return `<a class="range-pill" href="#${r.id}">
+        <span class="range-pill__n">${String(i + 1).padStart(2, "0")}</span>
+        <span class="range-pill__name">${esc(r.name)}</span>
+        <span class="range-pill__meta">${count} model${count > 1 ? "s" : ""} · from ${fmt(min)}</span>
+      </a>`;
+    })
+    .join("");
+
+  // Ranges
+  document.getElementById("turntableRanges").innerHTML = D.turntableRanges
+    .map(
+      (r) => `<section class="range" id="${r.id}" aria-labelledby="${r.id}-h">
+      <div class="range__intro">
+        <p class="eyebrow">${esc(r.kicker)}</p>
+        <h3 id="${r.id}-h">${esc(r.name)}</h3>
+        <p>${esc(r.intro)}</p>
+      </div>
+      <div class="grid ${r.models.length === 1 && !r.models[0].wide ? "grid--single" : ""}">
+        ${r.models.map((m) => (m.wide ? wideHTML(m, "Turntables · " + r.name) : cardHTML(m, "Turntables · " + r.name))).join("")}
+      </div>
+    </section>`
+    )
+    .join("");
+
+  // Simple grids
+  const simple = (introId, gridId, data, group) => {
+    document.getElementById(introId).textContent = data.intro;
+    const g = document.getElementById(gridId);
+    g.innerHTML = data.models.map((m) => cardHTML(m, group)).join("");
+    if (data.models.length === 1) g.classList.add("grid--single");
+  };
+  simple("tonearmIntro", "tonearmGrid", D.tonearms, "Tonearms");
+  simple("cartIntro", "cartGrid", D.cartridges, "Cartridges");
+  simple("phonoIntro", "phonoGrid", D.phono, "Phono Preamplifiers");
+
+  // Accessories
+  document.getElementById("accNav").innerHTML = D.accessories
+    .map((a) => `<a class="chip" href="#${a.id}">${esc(a.name)}</a>`)
+    .join("");
+  document.getElementById("accGroups").innerHTML = D.accessories
+    .map((a) => {
+      const rows = a.items
+        .map((it) => {
+          const id = "a-" + slug(it.sku);
+          index.push({ id, name: it.name, group: "Accessories · " + a.name, rrp: it.rrp, skus: [it.sku] });
+          return `<li class="acc-row" id="${id}">
+            <div class="acc-row__main"><span class="acc-row__name">${esc(it.name)}</span><span class="acc-row__desc">${esc(it.desc)}</span></div>
+            <span class="sku">${esc(it.sku)}</span>
+            <span class="acc-row__price">${fmt(it.rrp)}</span>
+          </li>`;
+        })
+        .join("");
+      return `<section class="acc-group" id="${a.id}" aria-labelledby="${a.id}-h">
+        <div class="acc-group__head"><h3 id="${a.id}-h">${esc(a.name)}</h3><p>${esc(a.intro)}</p></div>
+        <div class="acc-list-head" aria-hidden="true"><span>Product</span><span>SKU</span><span>RRP</span></div>
+        <ul class="acc-list">${rows}</ul>
+      </section>`;
+    })
+    .join("");
+
+  // Comparison
+  const ranges = ["All", ...D.turntableRanges.map((r) => r.name)];
+  const chips = document.getElementById("compareChips");
+  let active = "All";
+  chips.innerHTML = ranges
+    .map((r) => `<button type="button" class="chip" data-range="${esc(r)}" aria-pressed="${r === "All"}">${esc(r)}</button>`)
+    .join("");
+  const table = document.getElementById("compareTable");
+  function renderTable() {
+    const cols = D.compare.filter((c) => active === "All" || c.range === active);
+    const head = `<thead><tr><th scope="col" class="stub">Model</th>${cols
+      .map((c) => `<th scope="col"><a href="#p-${slug(c.model === "TD 1600" ? "TD 1600 with TP 160" : c.model === "TD 1601" ? "TD 1601 with TP 160" : c.model)}">${esc(c.model)}</a></th>`)
+      .join("")}</tr></thead>`;
+    const body = D.compareRows
+      .filter(([, k]) => k !== "range" || active === "All")
+      .map(
+        ([label, k]) =>
+          `<tr class="row-${k}"><th scope="row" class="stub">${esc(label)}</th>${cols
+            .map((c) => {
+              let v = c[k];
+              if (k === "rrp") v = fmt(v);
+              const cls = (k === "phono" && /^Yes/.test(v)) || (k === "out" && /XLR/.test(v)) ? ' class="yes"' : "";
+              return `<td${cls}>${esc(v)}</td>`;
+            })
+            .join("")}</tr>`
+      )
+      .join("");
+    table.innerHTML = head + "<tbody>" + body + "</tbody>";
+  }
+  chips.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-range]");
+    if (!b) return;
+    active = b.dataset.range;
+    chips.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderTable();
+  });
+  renderTable();
+
+  // Search
+  const input = document.getElementById("search");
+  const results = document.getElementById("searchResults");
+  function doSearch() {
+    const q = input.value.trim().toLowerCase();
+    if (q.length < 2) { results.hidden = true; results.innerHTML = ""; return; }
+    const qn = q.replace(/\s+/g, "");
+    const hits = index
+      .filter((i) => i.name.toLowerCase().replace(/\s+/g, "").includes(qn) || i.skus.some((s) => s.toLowerCase().includes(qn)) || i.group.toLowerCase().includes(q))
+      .slice(0, 8);
+    results.innerHTML = hits.length
+      ? `<ul>${hits
+          .map((h) => `<li><a href="#${h.id}" data-target="${h.id}"><span class="sr-name">${esc(h.name)}</span><span class="sr-group">${esc(h.group)}</span><span class="sr-price">${fmt(h.rrp)}</span></a></li>`)
+          .join("")}</ul>`
+      : `<p class="sr-empty">No products match “${esc(input.value.trim())}”.</p>`;
+    results.hidden = false;
+  }
+  input.addEventListener("input", doSearch);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { input.value = ""; doSearch(); }
+    if (e.key === "Enter") { const a = results.querySelector("a"); if (a) a.click(); }
+  });
+  results.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-target]");
+    if (!a) return;
+    e.preventDefault();
+    const el = document.getElementById(a.dataset.target);
+    results.hidden = true;
+    input.blur();
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    }
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".search") && !e.target.closest(".search-results")) results.hidden = true; });
+
+  // Active nav
+  const links = [...document.querySelectorAll(".nav a")];
+  const secs = links.map((l) => document.querySelector(l.getAttribute("href")));
+  const io = new IntersectionObserver(
+    (ents) => ents.forEach((en) => { if (en.isIntersecting) links.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === "#" + en.target.id)); }),
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  secs.forEach((s) => s && io.observe(s));
+})();
